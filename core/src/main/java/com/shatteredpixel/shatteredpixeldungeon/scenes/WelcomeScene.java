@@ -56,7 +56,7 @@ import java.util.Collections;
 
 public class WelcomeScene extends PixelScene {
 
-	private static final int LATEST_UPDATE = UnknownDungeon.v4_0_0;
+	private static final int LATEST_UPDATE = UnknownDungeon.v0_0_1;
 
 	//used so that the game does not keep showing the window forever if cleaning fails
 	private static boolean triedCleaningTemp = false;

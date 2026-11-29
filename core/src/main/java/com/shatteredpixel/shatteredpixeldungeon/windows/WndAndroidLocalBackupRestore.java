@@ -179,14 +179,13 @@ public class WndAndroidLocalBackupRestore extends Window {
 						}
 						final Bundle backup = Bundle.read(in);
 						in.close();
-						int backupVer = backup.getInt("version");
-						boolean old = backupVer < UnknownDungeon.v3_1_1;
+
 
 						UnknownDungeon.scene().addToFront(new WndHardNotification(
 								Icons.WARNING.get(),
 								Messages.get(thisCls, "title"),
 								Messages.get(thisCls, "restore_confirm_body"),
-								Messages.get(thisCls, "restore") + (old ? "\n\n" + Messages.get(thisCls, "restore_confirm_body_old") : "" ),
+								Messages.get(thisCls, "restore"),
 								3
 						){
 
