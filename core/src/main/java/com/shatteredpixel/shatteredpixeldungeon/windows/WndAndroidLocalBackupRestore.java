@@ -25,7 +25,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.Rankings;
-import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.UnknownDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Journal;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.JournalScene;
@@ -87,12 +87,12 @@ public class WndAndroidLocalBackupRestore extends Window {
 					Game.platform.createExternalDataFolder("Shattered Backups", new PlatformSupport.FolderCreationCallback() {
 						@Override
 						public void call(String foldername) {
-							ShatteredPixelDungeon.runOnRenderThread(new Callback() {
+							UnknownDungeon.runOnRenderThread(new Callback() {
 								@Override
 								public void call() {
 									if (foldername != null) {
 										WndAndroidLocalBackupRestore.this.hide();
-										ShatteredPixelDungeon.scene().addToFront(new WndAndroidLocalBackupRestore());
+										UnknownDungeon.scene().addToFront(new WndAndroidLocalBackupRestore());
 									}
 								}
 							});
@@ -124,7 +124,7 @@ public class WndAndroidLocalBackupRestore extends Window {
 			RedButton btnBackup = new RedButton(Messages.get(this, "backup")){
 				@Override
 				protected void onClick() {
-					ShatteredPixelDungeon.scene().addToFront(new WndHardNotification(
+					UnknownDungeon.scene().addToFront(new WndHardNotification(
 							Icons.INFO.get(),
 							Messages.get(thisCls, "title"),
 							Messages.get(thisCls, "backup_confirm_body"),
@@ -148,11 +148,11 @@ public class WndAndroidLocalBackupRestore extends Window {
 								backup.put("version", Game.versionCode);
 								Bundle.write(backup, out);
 
-								ShatteredPixelDungeon.scene().addToFront(new WndTitledMessage(Icons.INFO.get(),
+								UnknownDungeon.scene().addToFront(new WndTitledMessage(Icons.INFO.get(),
 										Messages.get(thisCls, "title"),
 										Messages.get(thisCls, "backup_success")));
 							} catch (Exception e){
-								ShatteredPixelDungeon.scene().addToFront(new WndError(
+								UnknownDungeon.scene().addToFront(new WndError(
 										Messages.get(thisCls, "backup_failed")));
 							}
 						}
@@ -180,9 +180,9 @@ public class WndAndroidLocalBackupRestore extends Window {
 						final Bundle backup = Bundle.read(in);
 						in.close();
 						int backupVer = backup.getInt("version");
-						boolean old = backupVer < ShatteredPixelDungeon.v3_1_1;
+						boolean old = backupVer < UnknownDungeon.v3_1_1;
 
-						ShatteredPixelDungeon.scene().addToFront(new WndHardNotification(
+						UnknownDungeon.scene().addToFront(new WndHardNotification(
 								Icons.WARNING.get(),
 								Messages.get(thisCls, "title"),
 								Messages.get(thisCls, "restore_confirm_body"),
@@ -247,7 +247,7 @@ public class WndAndroidLocalBackupRestore extends Window {
 								}
 
 								String finalFailures = failures;
-								ShatteredPixelDungeon.switchScene(TitleScene.class, new Game.SceneChangeCallback() {
+								UnknownDungeon.switchScene(TitleScene.class, new Game.SceneChangeCallback() {
 									@Override
 									public void beforeCreate() {
 
@@ -256,12 +256,12 @@ public class WndAndroidLocalBackupRestore extends Window {
 									@Override
 									public void afterCreate() {
 										if (finalFailures.isEmpty()) {
-											ShatteredPixelDungeon.scene().addToFront(new WndTitledMessage(
+											UnknownDungeon.scene().addToFront(new WndTitledMessage(
 													Icons.INFO.get(),
 													Messages.get(thisCls, "title"),
 													Messages.get(thisCls, "restore_success")));
 										} else {
-											ShatteredPixelDungeon.scene().addToFront(new WndError(
+											UnknownDungeon.scene().addToFront(new WndError(
 													Messages.get(thisCls, "restore_fail" + finalFailures)));
 										}
 									}
@@ -275,7 +275,7 @@ public class WndAndroidLocalBackupRestore extends Window {
 							}
 						});
 					} catch (Exception e){
-						ShatteredPixelDungeon.scene().addToFront(new WndError(
+						UnknownDungeon.scene().addToFront(new WndError(
 								Messages.get(thisCls, "restore_file_error")));
 					}
 

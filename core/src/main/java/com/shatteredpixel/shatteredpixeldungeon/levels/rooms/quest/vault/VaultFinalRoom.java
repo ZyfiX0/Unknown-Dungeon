@@ -23,7 +23,7 @@ package com.shatteredpixel.shatteredpixeldungeon.levels.rooms.quest.vault;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.UnknownDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Imp;
@@ -312,7 +312,7 @@ public class VaultFinalRoom extends SpecialRoom {
 				warnState = 1;
 			} else if (distance <= 10 && warnState < 1){
 				hero.interrupt();
-				ShatteredPixelDungeon.runOnRenderThread(new Callback() {
+				UnknownDungeon.runOnRenderThread(new Callback() {
 					@Override
 					public void call() {
 						//we check to ensure the hero has at least a T2 each of:

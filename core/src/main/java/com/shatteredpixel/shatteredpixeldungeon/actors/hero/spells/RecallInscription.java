@@ -22,7 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero.spells;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.UnknownDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
@@ -84,7 +84,7 @@ public class RecallInscription extends ClericSpell {
 			} else {
 				//we're already on the render thread, but we want to delay this
 				//as things like time freeze cancel can stop stone throwing from working
-				ShatteredPixelDungeon.runOnRenderThread(new Callback() {
+				UnknownDungeon.runOnRenderThread(new Callback() {
 					@Override
 					public void call() {
 						item.doThrow(hero);

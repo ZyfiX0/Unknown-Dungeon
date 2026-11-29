@@ -22,7 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.UnknownDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.items.EnergyCrystal;
 import com.shatteredpixel.shatteredpixeldungeon.items.EquipableItem;
@@ -152,12 +152,12 @@ public class WndEnergizeItem extends WndInfoItem {
 	private static void energize(Item item){
 		Hero hero = Dungeon.hero;
 
-		if (ShatteredPixelDungeon.scene() instanceof AlchemyScene){
+		if (UnknownDungeon.scene() instanceof AlchemyScene){
 
 			Dungeon.energy += item.energyVal();
-			((AlchemyScene) ShatteredPixelDungeon.scene()).createEnergy();
+			((AlchemyScene) UnknownDungeon.scene()).createEnergy();
 			if (!item.isIdentified()){
-				((AlchemyScene) ShatteredPixelDungeon.scene()).showIdentify(item);
+				((AlchemyScene) UnknownDungeon.scene()).showIdentify(item);
 			}
 
 		} else {
@@ -172,11 +172,11 @@ public class WndEnergizeItem extends WndInfoItem {
 	}
 
 	public static WndBag openItemSelector(){
-		if (ShatteredPixelDungeon.scene() instanceof GameScene) {
+		if (UnknownDungeon.scene() instanceof GameScene) {
 			return GameScene.selectItem( selector );
 		} else {
 			WndBag window = WndBag.getBag( selector );
-			ShatteredPixelDungeon.scene().addToFront(window);
+			UnknownDungeon.scene().addToFront(window);
 			return window;
 		}
 	}
@@ -196,10 +196,10 @@ public class WndEnergizeItem extends WndInfoItem {
 		public void onSelect(Item item) {
 			if (item != null) {
 				WndBag parentWnd = openItemSelector();
-				if (ShatteredPixelDungeon.scene() instanceof GameScene) {
+				if (UnknownDungeon.scene() instanceof GameScene) {
 					GameScene.show(new WndEnergizeItem(item, parentWnd));
 				} else {
-					ShatteredPixelDungeon.scene().addToFront(new WndEnergizeItem(item, parentWnd));
+					UnknownDungeon.scene().addToFront(new WndEnergizeItem(item, parentWnd));
 				}
 			}
 		}

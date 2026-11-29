@@ -23,7 +23,7 @@ package com.shatteredpixel.shatteredpixeldungeon.ui;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.UnknownDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
@@ -215,10 +215,10 @@ public class TalentButton extends Button {
 			toAdd = new WndInfoTalent(talent, pointsInTalent, null);
 		}
 
-		if (ShatteredPixelDungeon.scene() instanceof GameScene){
+		if (UnknownDungeon.scene() instanceof GameScene){
 			GameScene.show(toAdd);
 		} else {
-			ShatteredPixelDungeon.scene().addToFront(toAdd);
+			UnknownDungeon.scene().addToFront(toAdd);
 		}
 	}
 

@@ -23,7 +23,7 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.UnknownDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -77,7 +77,7 @@ public class VaultTokenDoor extends NPC {
 
 			String finalDescText = descText;
 
-			ShatteredPixelDungeon.runOnRenderThread(new Callback() {
+			UnknownDungeon.runOnRenderThread(new Callback() {
 				@Override
 				public void call() {
 					if (tokens != null && tokens.quantity() >= 10) {

@@ -24,7 +24,7 @@ package com.shatteredpixel.shatteredpixeldungeon.items.trinkets;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.UnknownDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
@@ -128,7 +128,7 @@ public class TrinketCatalyst extends Item {
 
 			ingredients.get(0).quantity(0);
 
-			ShatteredPixelDungeon.scene().addToFront(new WndTrinket(newCata));
+			UnknownDungeon.scene().addToFront(new WndTrinket(newCata));
 			try {
 				Dungeon.saveAll(); //do a save here as pausing alch scene doesn't otherwise save
 			} catch (IOException e) {
@@ -182,7 +182,7 @@ public class TrinketCatalyst extends Item {
 				ItemButton btnReward = new ItemButton() {
 					@Override
 					protected void onClick() {
-						ShatteredPixelDungeon.scene().addToFront(new RewardWindow(item()));
+						UnknownDungeon.scene().addToFront(new RewardWindow(item()));
 					}
 				};
 				btnReward.item(cata.rolledTrinkets.get(i));
@@ -222,8 +222,8 @@ public class TrinketCatalyst extends Item {
 							cata.detach(Dungeon.hero.belongings.backpack);
 							Catalog.countUse(cata.getClass());
 							result.identify();
-							if (ShatteredPixelDungeon.scene() instanceof AlchemyScene) {
-								((AlchemyScene) ShatteredPixelDungeon.scene()).craftItem(null, result);
+							if (UnknownDungeon.scene() instanceof AlchemyScene) {
+								((AlchemyScene) UnknownDungeon.scene()).craftItem(null, result);
 							} else {
 								Sample.INSTANCE.play( Assets.Sounds.PUFF );
 
@@ -239,7 +239,7 @@ public class TrinketCatalyst extends Item {
 								try {
 									Dungeon.saveAll();
 								} catch (IOException e) {
-									ShatteredPixelDungeon.reportException(e);
+									UnknownDungeon.reportException(e);
 								}
 							}
 						}

@@ -23,7 +23,7 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.blobs;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.UnknownDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -89,7 +89,7 @@ public class VaultFlameTraps extends Blob {
 					if (ch != null && !ch.isImmune(getClass())) {
 						if (ch == Dungeon.hero) {
 							Sample.INSTANCE.play(Assets.Sounds.BURNING);
-							SFXLastPlayed = ShatteredPixelDungeon.realTime;
+							SFXLastPlayed = UnknownDungeon.realTime;
 							if (Imp.Quest.hazardFreebies > 0){
 								Imp.Quest.hazardFreebies--;
 							} else {
@@ -126,9 +126,9 @@ public class VaultFlameTraps extends Blob {
 			}
 		}
 
-		if (playSfx && SFXLastPlayed +80 < ShatteredPixelDungeon.realTime) {
+		if (playSfx && SFXLastPlayed +80 < UnknownDungeon.realTime) {
 			Sample.INSTANCE.play(Assets.Sounds.BURNING, 0.5f);
-			SFXLastPlayed = ShatteredPixelDungeon.realTime;
+			SFXLastPlayed = UnknownDungeon.realTime;
 		}
 	}
 

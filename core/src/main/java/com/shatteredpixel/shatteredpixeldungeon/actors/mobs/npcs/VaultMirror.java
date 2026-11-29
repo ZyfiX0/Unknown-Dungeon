@@ -22,7 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.UnknownDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -101,7 +101,7 @@ public class VaultMirror extends NPC {
 	@Override
 	public boolean interact(Char c) {
 		if (c instanceof Hero) {
-			ShatteredPixelDungeon.runOnRenderThread(new Callback() {
+			UnknownDungeon.runOnRenderThread(new Callback() {
 				@Override
 				public void call() {
 					if (reward != null) {

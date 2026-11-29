@@ -44,7 +44,7 @@ import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.g2d.PixmapPacker;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
-import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.UnknownDungeon;
 import com.watabou.noosa.Game;
 import com.watabou.utils.PlatformSupport;
 import com.watabou.utils.RectF;
@@ -63,7 +63,7 @@ public class AndroidPlatformSupport extends PlatformSupport {
 				ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE :
 				ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED );
 
-		ShatteredPixelDungeon.seamlessResetScene();
+		UnknownDungeon.seamlessResetScene();
 	}
 
 	public boolean supportsFullScreen(){

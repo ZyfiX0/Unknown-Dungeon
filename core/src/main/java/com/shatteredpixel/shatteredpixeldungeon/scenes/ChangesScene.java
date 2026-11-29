@@ -23,7 +23,7 @@ package com.shatteredpixel.shatteredpixeldungeon.scenes;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
-import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.UnknownDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Languages;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
@@ -276,7 +276,7 @@ public class ChangesScene extends PixelScene {
 				super.onClick();
 				if (changesSelected != idx) {
 					changesSelected = idx;
-					ShatteredPixelDungeon.seamlessResetScene();
+					UnknownDungeon.seamlessResetScene();
 				}
 			}
 		};
@@ -314,7 +314,7 @@ public class ChangesScene extends PixelScene {
 	}
 
 	public static void showChangeInfo(Image icon, String title, String... messages){
-		Scene s = ShatteredPixelDungeon.scene();
+		Scene s = UnknownDungeon.scene();
 		if (s instanceof ChangesScene){
 			((ChangesScene) s).updateChangesText(icon, title, messages);
 			return;
@@ -328,7 +328,7 @@ public class ChangesScene extends PixelScene {
 	
 	@Override
 	protected void onBackPressed() {
-		ShatteredPixelDungeon.switchNoFade(TitleScene.class);
+		UnknownDungeon.switchNoFade(TitleScene.class);
 	}
 
 }

@@ -23,7 +23,7 @@ package com.shatteredpixel.shatteredpixeldungeon.items.artifacts;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.UnknownDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -238,7 +238,7 @@ public class DriedRose extends Artifact {
 	@Override
 	public String desc() {
 		if (!Ghost.Quest.completed()
-				&& (ShatteredPixelDungeon.scene() instanceof GameScene || ShatteredPixelDungeon.scene() instanceof AlchemyScene)){
+				&& (UnknownDungeon.scene() instanceof GameScene || UnknownDungeon.scene() instanceof AlchemyScene)){
 			return Messages.get(this, "desc_no_quest");
 		}
 		
@@ -290,7 +290,7 @@ public class DriedRose extends Artifact {
 			try {
 				findGhost();
 			} catch ( ClassCastException e ){
-				ShatteredPixelDungeon.reportException(e);
+				UnknownDungeon.reportException(e);
 				ghostID = 0;
 			}
 		}
@@ -813,7 +813,7 @@ public class DriedRose extends Artifact {
 						break;
 				}
 			}
-			if (ShatteredPixelDungeon.scene() instanceof GameScene) {
+			if (UnknownDungeon.scene() instanceof GameScene) {
 				Sample.INSTANCE.play( Assets.Sounds.GHOST );
 			}
 		}

@@ -24,7 +24,7 @@ package com.shatteredpixel.shatteredpixeldungeon.windows;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
-import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.UnknownDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.ArabicUtils;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Languages;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -206,7 +206,7 @@ public class WndSettings extends WndTabbed {
 	public void hide() {
 		super.hide();
 		//resets generators because there's no need to retain chars for languages not selected
-		ShatteredPixelDungeon.seamlessResetScene(new Game.SceneChangeCallback() {
+		UnknownDungeon.seamlessResetScene(new Game.SceneChangeCallback() {
 			@Override
 			public void beforeCreate() {
 				Game.platform.resetGenerators();
@@ -398,7 +398,7 @@ public class WndSettings extends WndTabbed {
 					@Override
 					protected void onChange() {
 						SPDSettings.interfaceSize(getSelectedValue());
-						ShatteredPixelDungeon.seamlessResetScene();
+						UnknownDungeon.seamlessResetScene();
 					}
 				};
 				optUIMode.setSelectedValue(SPDSettings.interfaceSize());
@@ -415,7 +415,7 @@ public class WndSettings extends WndTabbed {
 					protected void onChange() {
 						if (getSelectedValue() != SPDSettings.scale()) {
 							SPDSettings.scale(getSelectedValue());
-							ShatteredPixelDungeon.seamlessResetScene();
+							UnknownDungeon.seamlessResetScene();
 						}
 					}
 				};
@@ -427,7 +427,7 @@ public class WndSettings extends WndTabbed {
 				btnToolbarSettings = new RedButton(Messages.get(this, "toolbar_settings"), 9){
 					@Override
 					protected void onClick() {
-						ShatteredPixelDungeon.scene().addToFront(new Window(){
+						UnknownDungeon.scene().addToFront(new Window(){
 
 							RenderedTextBlock barDesc;
 							RedButton btnSplit; RedButton btnGrouped; RedButton btnCentered;
@@ -576,7 +576,7 @@ public class WndSettings extends WndTabbed {
 				@Override
 				protected void onClick() {
 					super.onClick();
-					ShatteredPixelDungeon.seamlessResetScene(new Game.SceneChangeCallback() {
+					UnknownDungeon.seamlessResetScene(new Game.SceneChangeCallback() {
 						@Override
 						public void beforeCreate() {
 							SPDSettings.systemFont(checked());
@@ -686,7 +686,7 @@ public class WndSettings extends WndTabbed {
 					@Override
 					protected void onClick() {
 						super.onClick();
-						ShatteredPixelDungeon.scene().addToFront(new WndKeyBindings(false));
+						UnknownDungeon.scene().addToFront(new WndKeyBindings(false));
 					}
 				};
 
@@ -698,7 +698,7 @@ public class WndSettings extends WndTabbed {
 					@Override
 					protected void onClick() {
 						super.onClick();
-						ShatteredPixelDungeon.scene().addToFront(new WndKeyBindings(true));
+						UnknownDungeon.scene().addToFront(new WndKeyBindings(true));
 					}
 				};
 
@@ -858,10 +858,10 @@ public class WndSettings extends WndTabbed {
 				btnBackupRestore = new RedButton( Messages.get(this, "backup") ){
 					@Override
 					protected void onClick() {
-						if (ShatteredPixelDungeon.scene() instanceof GameScene) {
+						if (UnknownDungeon.scene() instanceof GameScene) {
 							GameScene.show(new WndError(Messages.get(WndSettings.DataTab.this, "backup_main_menu")));
 						} else {
-							ShatteredPixelDungeon.scene().addToFront(new WndAndroidLocalBackupRestore());
+							UnknownDungeon.scene().addToFront(new WndAndroidLocalBackupRestore());
 						}
 					}
 				};
@@ -1124,7 +1124,7 @@ public class WndSettings extends WndTabbed {
 					protected void onClick() {
 						super.onClick();
 						Messages.setup(langs.get(langIndex));
-						ShatteredPixelDungeon.seamlessResetScene(new Game.SceneChangeCallback() {
+						UnknownDungeon.seamlessResetScene(new Game.SceneChangeCallback() {
 							@Override
 							public void beforeCreate() {
 								SPDSettings.language(langs.get(langIndex));
@@ -1134,10 +1134,10 @@ public class WndSettings extends WndTabbed {
 							@Override
 							public void afterCreate() {
 								if (langs.get(langIndex) == Languages.ARABIC){
-									ShatteredPixelDungeon.runOnRenderThread(new Callback() {
+									UnknownDungeon.runOnRenderThread(new Callback() {
 										@Override
 										public void call() {
-											ShatteredPixelDungeon.scene().addToFront(new WndArabicWarn());
+											UnknownDungeon.scene().addToFront(new WndArabicWarn());
 										}
 									});
 								}
@@ -1250,7 +1250,7 @@ public class WndSettings extends WndTabbed {
 						credits.add(text);
 
 						credits.resize(w, (int) text.bottom() + 2);
-						ShatteredPixelDungeon.scene().addToFront(credits);
+						UnknownDungeon.scene().addToFront(credits);
 					}
 				};
 				add(btnCredits);

@@ -24,7 +24,7 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.UnknownDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -101,7 +101,7 @@ public class VaultLaser extends NPC {
 					}
 					if (ch == Dungeon.hero){
 						Sample.INSTANCE.play( Assets.Sounds.RAY );
-						SFXLastPlayed = ShatteredPixelDungeon.realTime;
+						SFXLastPlayed = UnknownDungeon.realTime;
 						if (Imp.Quest.hazardFreebies > 0){
 							Imp.Quest.hazardFreebies--;
 						} else {
@@ -117,9 +117,9 @@ public class VaultLaser extends NPC {
 			}
 			if (visible){
 				sprite.parent.add(new Beam.DeathRay(sprite.center(), DungeonTilemap.raisedTileCenterToWorld(beam.collisionPos)));
-				if (SFXLastPlayed+80 < ShatteredPixelDungeon.realTime) {
+				if (SFXLastPlayed+80 < UnknownDungeon.realTime) {
 					Sample.INSTANCE.play(Assets.Sounds.RAY, 0.5f);
-					SFXLastPlayed = ShatteredPixelDungeon.realTime;
+					SFXLastPlayed = UnknownDungeon.realTime;
 				}
 			}
 

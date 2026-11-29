@@ -60,7 +60,7 @@ public class SPDSettings extends GameSettings {
 	public static void fullscreen( boolean value ) {
 		put( KEY_FULLSCREEN, value );
 		
-		ShatteredPixelDungeon.updateSystemUI();
+		UnknownDungeon.updateSystemUI();
 	}
 	
 	public static boolean fullscreen() {
@@ -69,7 +69,7 @@ public class SPDSettings extends GameSettings {
 
 	public static void landscape( boolean value ){
 		put( KEY_LANDSCAPE, value );
-		((ShatteredPixelDungeon)ShatteredPixelDungeon.instance).updateDisplaySize();
+		((UnknownDungeon) UnknownDungeon.instance).updateDisplaySize();
 	}
 
 	public static boolean landscape(){

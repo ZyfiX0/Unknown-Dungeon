@@ -26,7 +26,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.SPDAction;
-import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.UnknownDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
@@ -260,7 +260,7 @@ public class AlchemyScene extends PixelScene {
 									}
 
 									if (items.size() == 0){
-										ShatteredPixelDungeon.scene().addToFront(new WndMessage(Messages.get(AlchemyScene.class, "no_items")));
+										UnknownDungeon.scene().addToFront(new WndMessage(Messages.get(AlchemyScene.class, "no_items")));
 										return;
 									}
 
@@ -473,7 +473,7 @@ public class AlchemyScene extends PixelScene {
 				super.onClick();
 				if (Camera.main.width >= 300 && Camera.main.height >= PixelScene.MIN_HEIGHT_FULL){
 					splitAlchGuide = !splitAlchGuide;
-					ShatteredPixelDungeon.seamlessResetScene();
+					UnknownDungeon.seamlessResetScene();
 				} else {
 					clearSlots();
 					updateState();
@@ -527,7 +527,7 @@ public class AlchemyScene extends PixelScene {
 			Badges.saveGlobal();
 			Journal.saveGlobal();
 		} catch (IOException e) {
-			ShatteredPixelDungeon.reportException(e);
+			UnknownDungeon.reportException(e);
 		}
 	}
 	
@@ -751,7 +751,7 @@ public class AlchemyScene extends PixelScene {
 			Badges.saveGlobal();
 			Journal.saveGlobal();
 		} catch (IOException e) {
-			ShatteredPixelDungeon.reportException(e);
+			UnknownDungeon.reportException(e);
 		}
 
 		synchronized (inputs) {
@@ -811,7 +811,7 @@ public class AlchemyScene extends PixelScene {
 				Badges.saveGlobal();
 				Journal.saveGlobal();
 			} catch (IOException e) {
-				ShatteredPixelDungeon.reportException(e);
+				UnknownDungeon.reportException(e);
 			}
 		}
 	}
@@ -831,7 +831,7 @@ public class AlchemyScene extends PixelScene {
 			Badges.saveGlobal();
 			Journal.saveGlobal();
 		} catch (IOException e) {
-			ShatteredPixelDungeon.reportException(e);
+			UnknownDungeon.reportException(e);
 		}
 		super.destroy();
 	}

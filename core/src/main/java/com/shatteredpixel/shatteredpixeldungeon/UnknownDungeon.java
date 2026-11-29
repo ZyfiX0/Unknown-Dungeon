@@ -31,7 +31,7 @@ import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.DeviceCompat;
 import com.watabou.utils.PlatformSupport;
 
-public class ShatteredPixelDungeon extends Game {
+public class UnknownDungeon extends Game {
 
 	//rankings from v1.2.3 and older use a different score formula, so this reference is kept
 	public static final int v1_2_3 = 628;
@@ -45,7 +45,7 @@ public class ShatteredPixelDungeon extends Game {
 	//starting here we are doing 2 version codes per public update, so use code-1 to get both
 	public static final int v4_0_0 = 911;
 	
-	public ShatteredPixelDungeon( PlatformSupport platform ) {
+	public UnknownDungeon(PlatformSupport platform ) {
 		super( sceneClass == null ? WelcomeScene.class : sceneClass, platform );
 
 		//pre-v3.3.0

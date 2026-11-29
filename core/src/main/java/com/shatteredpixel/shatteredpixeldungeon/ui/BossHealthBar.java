@@ -24,7 +24,7 @@ package com.shatteredpixel.shatteredpixeldungeon.ui;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
-import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.UnknownDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BloodParticle;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -238,7 +238,7 @@ public class BossHealthBar extends Component {
 		if (BossHealthBar.boss == boss && instance != null) {
 			//re-assign sprite if it has changed
 			if (forceSpriteRefresh && instance.large){
-				ShatteredPixelDungeon.runOnRenderThread(new Callback() {
+				UnknownDungeon.runOnRenderThread(new Callback() {
 					@Override
 					public void call() {
 						instance.remove(instance.skull);
@@ -254,7 +254,7 @@ public class BossHealthBar extends Component {
 		BossHealthBar.boss = boss;
 		bleed(false);
 		if (instance != null) {
-			ShatteredPixelDungeon.runOnRenderThread(new Callback() {
+			UnknownDungeon.runOnRenderThread(new Callback() {
 				@Override
 				public void call() {
 					instance.visible = instance.active = true;

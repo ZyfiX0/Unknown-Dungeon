@@ -27,7 +27,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Bones;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
-import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.UnknownDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -964,7 +964,7 @@ public class Hero extends Char {
 				&& SPDSettings.vaultInjureWarns() < 3){
 			SPDSettings.vaultInjureWarns(SPDSettings.vaultInjureWarns()+1);
 			Statistics.vaultInjureWarned = true;
-			ShatteredPixelDungeon.runOnRenderThread(new Callback() {
+			UnknownDungeon.runOnRenderThread(new Callback() {
 				@Override
 				public void call() {
 					String text = Messages.get(EscapeCrystal.class, "injure_warning_1");
@@ -1105,7 +1105,7 @@ public class Hero extends Char {
 			}
 
 			AlchemyScene.clearToolkit();
-			ShatteredPixelDungeon.switchScene(AlchemyScene.class);
+			UnknownDungeon.switchScene(AlchemyScene.class);
 			return false;
 
 		} else if (getCloser( dst )) {

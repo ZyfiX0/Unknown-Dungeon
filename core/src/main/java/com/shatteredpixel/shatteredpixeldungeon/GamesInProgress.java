@@ -113,7 +113,7 @@ public class GamesInProgress {
 				
 				Bundle bundle = FileUtils.bundleFromFile(gameFile(slot));
 
-				if (bundle.getInt( "version" ) < ShatteredPixelDungeon.v3_1_1) {
+				if (bundle.getInt( "version" ) < UnknownDungeon.v3_1_1) {
 					info = null;
 				} else {
 
@@ -125,7 +125,7 @@ public class GamesInProgress {
 			} catch (IOException e) {
 				info = null;
 			} catch (Exception e){
-				ShatteredPixelDungeon.reportException( e );
+				UnknownDungeon.reportException( e );
 				info = null;
 			}
 			

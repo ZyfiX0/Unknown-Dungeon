@@ -28,7 +28,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.Rankings;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
-import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.UnknownDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.effects.BannerSprites;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Fireball;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Document;
@@ -56,7 +56,7 @@ import java.util.Collections;
 
 public class WelcomeScene extends PixelScene {
 
-	private static final int LATEST_UPDATE = ShatteredPixelDungeon.v4_0_0;
+	private static final int LATEST_UPDATE = UnknownDungeon.v4_0_0;
 
 	//used so that the game does not keep showing the window forever if cleaning fails
 	private static boolean triedCleaningTemp = false;
@@ -77,14 +77,14 @@ public class WelcomeScene extends PixelScene {
 				public void hide() {
 					super.hide();
 					triedCleaningTemp = true;
-					ShatteredPixelDungeon.resetScene();
+					UnknownDungeon.resetScene();
 				}
 			});
 			return;
 		}
 
-		if (ShatteredPixelDungeon.versionCode == previousVersion && !SPDSettings.intro()) {
-			ShatteredPixelDungeon.switchNoFade(TitleScene.class);
+		if (UnknownDungeon.versionCode == previousVersion && !SPDSettings.intro()) {
+			UnknownDungeon.switchNoFade(TitleScene.class);
 			return;
 		}
 
@@ -155,18 +155,18 @@ public class WelcomeScene extends PixelScene {
 						updateVersion(previousVersion);
 					}
 
-					SPDSettings.version(ShatteredPixelDungeon.versionCode);
+					SPDSettings.version(UnknownDungeon.versionCode);
 					GamesInProgress.selectedClass = null;
 					GamesInProgress.curSlot = GamesInProgress.firstEmpty();
 					if (GamesInProgress.curSlot == -1 || Rankings.INSTANCE.totalNumber > 0){
 						SPDSettings.intro(false);
-						ShatteredPixelDungeon.switchScene(TitleScene.class);
+						UnknownDungeon.switchScene(TitleScene.class);
 					} else {
-						ShatteredPixelDungeon.switchScene(HeroSelectScene.class);
+						UnknownDungeon.switchScene(HeroSelectScene.class);
 					}
 				} else {
 					updateVersion(previousVersion);
-					ShatteredPixelDungeon.switchScene(TitleScene.class);
+					UnknownDungeon.switchScene(TitleScene.class);
 				}
 			}
 		};
@@ -181,7 +181,7 @@ public class WelcomeScene extends PixelScene {
 				protected void onClick() {
 					super.onClick();
 					updateVersion(previousVersion);
-					ShatteredPixelDungeon.switchScene(ChangesScene.class);
+					UnknownDungeon.switchScene(ChangesScene.class);
 				}
 			};
 			okay.setRect(btnAreaLeft, buttonY, (buttonAreaWidth/2)-1, 20);
@@ -201,7 +201,7 @@ public class WelcomeScene extends PixelScene {
 		String message;
 		if (previousVersion == 0 || SPDSettings.intro()) {
 			message = Document.INTROS.pageBody(0);
-		} else if (previousVersion <= ShatteredPixelDungeon.versionCode) {
+		} else if (previousVersion <= UnknownDungeon.versionCode) {
 			if (previousVersion < LATEST_UPDATE){
 				message = Messages.get(this, "update_intro");
 				message += "\n\n" + Messages.get(this, "update_msg");
@@ -294,7 +294,7 @@ public class WelcomeScene extends PixelScene {
 
 		}
 
-		SPDSettings.version(ShatteredPixelDungeon.versionCode);
+		SPDSettings.version(UnknownDungeon.versionCode);
 	}
 	
 }
